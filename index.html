@@ -1,0 +1,683 @@
+<!doctype html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>Makmal Telur Dadar Tahun 3</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="color-scheme" content="only light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<!-- Pustaka AIAdaptif (enjin logik kabur) -->
+<script src="https://nazatulainiabdmajid.github.io/DidikARealiti_AI/ai-adaptif.js"></script>
+<style>
+/* Susun atur: bar fasa Kolb melekat di atas; setiap fasa satu panel; makmal kanvas di tengah. Warna fasa ikut kitaran Kolb. */
+:root{
+  color-scheme: only light;
+  --paper:#F4F6F1; --card:#FFFFFF; --ink:#1B2430; --muted:#5B6675; --line:#D9DED3; --soft:#ECEFE7;
+  --ce:#D9480F; --ce-soft:#FFE8DC; --ro:#6741D9; --ro-soft:#ECE5FF; --ac:#1864AB; --ac-soft:#E1EEFB; --ae:#2B8A3E; --ae-soft:#E3F4E6;
+  --ar:#0B7285; --ai:#C2255C; --ps:#B35C00;
+  --ok:#2B8A3E; --bad:#C92A2A;
+  --f-d:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif; --f-b:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--paper);color:var(--ink)}
+body{margin:0;font-family:var(--f-b);font-size:16.5px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--card)}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,42px);font-weight:800} h2{font-size:clamp(22px,3.4vw,28px);font-weight:800} h3{font-size:18px;font-weight:600}
+p{margin:0} .muted{color:var(--muted)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.top .wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--f-d);font-weight:800;margin-right:auto}
+.ph{display:flex;gap:6px;flex-wrap:wrap}
+.phb{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px 4px 5px;display:flex;gap:6px;align-items:center;font-size:14px;font-weight:700;color:var(--ink)}
+.phb .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12.5px}
+.phb[data-p="0"] .n{background:var(--ce)}.phb[data-p="1"] .n{background:var(--ro)}.phb[data-p="2"] .n{background:var(--ac)}.phb[data-p="3"] .n{background:var(--ae)}
+.phb[aria-current="true"]{border-color:var(--ink)}
+.phb.done::after{content:"✓";color:var(--ok);font-weight:800}
+@media (max-width:520px){.brand{display:none}.phb{padding:3px 9px 3px 4px;font-size:13px}.phb .n{width:19px;height:19px}.lensbtn{padding:3px 9px;font-size:13px}}
+.stars{font-weight:800;color:var(--ps);font-variant-numeric:tabular-nums}
+.lensbtn{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;color:var(--ink)}
+.lensbtn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+main{padding-block:22px 40px;display:flex;flex-direction:column;gap:18px}
+.hero{display:flex;flex-direction:column;gap:8px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;border-top:6px solid var(--c,var(--ink))}
+.panel[data-p="0"]{--c:var(--ce);--cs:var(--ce-soft)}.panel[data-p="1"]{--c:var(--ro);--cs:var(--ro-soft)}.panel[data-p="2"]{--c:var(--ac);--cs:var(--ac-soft)}.panel[data-p="3"]{--c:var(--ae);--cs:var(--ae-soft)}
+.eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.lens{display:none;flex-wrap:wrap;gap:6px}
+.lens-on .lens{display:flex}
+.tag{font-size:13px;font-weight:700;border-radius:8px;padding:3px 9px;border:1.5px dashed;background:#fff}
+.tag.ar{color:var(--ar);border-color:var(--ar)}.tag.ai{color:var(--ai);border-color:var(--ai)}.tag.ps{color:var(--ps);border-color:var(--ps)}
+.guide{display:flex;gap:12px;align-items:flex-start;background:var(--cs,var(--soft));border-radius:14px;padding:12px 14px}
+.guide .av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--c,var(--ink));color:#fff;display:grid;place-items:center;font-family:var(--f-d);font-weight:800;font-size:18px}
+.guide p{font-size:16px}
+.guide b.who{display:block;font-size:13px;color:var(--muted);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:12px;padding:10px 18px;font-weight:700;background:var(--c,var(--ink));color:#fff}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:14.5px}
+.btn.big{font-size:19px;padding:14px 26px;border-radius:16px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14.5px;color:var(--ink)}
+.chip[aria-pressed="true"]{border-color:var(--c);background:var(--cs)}
+
+.lab{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(#F7F9FC,#E7ECE1);touch-action:none;user-select:none}
+.lab video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.lab canvas{position:relative;display:block;width:100%;height:340px}
+.hud{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud span{background:rgba(255,255,255,.93);border-radius:8px;padding:3px 9px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.meter{position:absolute;right:10px;top:10px;width:150px;background:rgba(255,255,255,.93);border-radius:10px;padding:6px 9px;font-size:13px;pointer-events:none}
+.meter .bar{height:10px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:4px}
+.meter .bar span{display:block;height:100%;background:var(--ce);width:0}
+.missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.mis{border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px;background:#fff}
+.mis.cur{border-color:var(--ce);background:var(--ce-soft)}
+.mis.done{border-color:var(--ok);background:#E3F4E6}
+.mis b{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fb{border-radius:10px;padding:9px 12px;font-size:15.5px}
+.fb.ok{background:#E3F4E6;color:var(--ok)}.fb.bad{background:#FFE3E3;color:var(--bad)}.fb.info{background:var(--soft)}
+
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+th{font-family:var(--f-d);font-size:13.5px;background:var(--soft)}
+tr.sel td{background:var(--cs)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0;background:#fff}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 14px;color:var(--ink)}
+.opt.right{border-color:var(--ok);background:#E3F4E6}.opt.wrong{border-color:var(--bad);background:#FFE3E3}
+textarea,input[type=number]{font:inherit;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+.formula{font-family:var(--f-d);font-size:clamp(20px,3.6vw,28px);font-weight:800;text-align:center;padding:12px;border-radius:12px;background:var(--cs)}
+.map{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;font-variant-numeric:tabular-nums}
+.map .side{border-radius:12px;padding:10px;background:var(--soft)}
+.map .eq{font-family:var(--f-d);font-size:28px;font-weight:800}
+.classes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:640px){.classes{grid-template-columns:1fr}}
+.classes .card svg{width:100%;height:auto}
+.level{display:inline-flex;gap:3px;align-items:center;font-weight:700;font-size:14px;color:var(--ai)}
+.level i{width:10px;height:10px;border-radius:3px;background:var(--line)}.level i.on{background:var(--ai)}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.sliders label{display:flex;flex-direction:column;gap:2px;font-weight:700;font-size:14.5px}
+input[type=range]{width:100%;accent-color:var(--ae)}
+.chal{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.chal button{text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;color:var(--ink);display:flex;flex-direction:column;gap:2px}
+.chal button[aria-pressed="true"]{border-color:var(--ae);background:var(--ae-soft)}
+.chal button small{color:var(--muted);font-size:13.5px}
+.chal button.done{border-color:var(--ok)}
+.chal button.done b::after{content:" ✓";color:var(--ok)}
+.evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.evidence div{border-radius:12px;background:var(--soft);padding:10px;text-align:center}
+.evidence b{display:block;font-family:var(--f-d);font-size:26px}
+.mic{border:2px solid var(--ai);color:var(--ai);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700}
+.mic.on{background:var(--ai);color:#fff}
+.teacher{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;font-size:15.5px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;transition:all .3s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>.sd{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:1px 7px;margin-right:4px;color:#fff;vertical-align:2px}.sd-pencetus{background:#D9480F}.sd-peringatan{background:#6741D9}.sd-cadangan{background:#1864AB}.sd-pujian{background:#2B8A3E}.sd-ganjaran{background:#B35C00}#badges{cursor:pointer}.mode2{display:flex;gap:10px;flex-wrap:wrap}.mode2 .btn{flex:1 1 240px;justify-content:center}.sd-ai{background:#E5F3F6;color:#0B7285;border-color:#0B7285}.aia{border:2px solid #0B7285;background:#F1F9FA;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.aiah{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.aiah b{font-size:17px}.aiaarr{font-size:15.5px}.aiamin{margin-left:auto;border:1.5px solid #0B7285;background:#fff;color:#0B7285;border-radius:999px;padding:4px 12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}.aia.mini{padding:8px 12px}.fzt{border-collapse:collapse;width:100%;min-width:0;table-layout:fixed;font-size:15px;margin:6px 0}.fzt td,.fzt th{overflow-wrap:anywhere}.fzt th,.fzt td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}.qhint{border:1.5px dashed #E67700;background:#FFF9DB;color:#7a4b00;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.qaras{display:inline-block;border-radius:999px;padding:1px 10px;font-weight:800;font-size:13px;margin-left:6px}.qaras.a1{background:#D3F9D8;color:#2B8A3E}.qaras.a2{background:#FFF3BF;color:#8a6100}.qaras.a3{background:#FFE3E3;color:#C92A2A}.aiabarX{position:relative;height:14px;border-radius:999px;background:linear-gradient(90deg,#FFE3E3 0 40%,#FFF3BF 40% 65%,#D3F9D8 65%);margin-bottom:18px}.aiabar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:#0B7285;opacity:.85}.aiabar span{position:absolute;top:16px;transform:translateX(-50%);font-size:12.5px;color:var(--muted);font-weight:700}.aian{margin:0;font-size:15.5px}.aia details{font-size:15px}.aia summary{cursor:pointer;font-weight:700;color:#0B7285}.aia ul,.aia ol{margin:4px 0 8px;padding-left:20px}.aia details p{margin:6px 0 2px}.remed{border:2px dashed #C92A2A;background:#FFF5F5;border-radius:14px;padding:12px 14px;margin-top:10px}.mpanel{display:flex!important;flex-direction:column;gap:8px}.mcur{border:2.5px solid var(--ce);background:var(--ce-soft);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.mcur.isdone,.mcur.all{border-color:var(--ok);background:#E3F4E6}.mlab{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.mcur .mt{font-size:18px}.mcur p{margin:0;font-size:15.5px}.mdots{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.mdots button{font:inherit;font-weight:800;font-size:14px;min-width:44px;min-height:36px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer}.mdots button.done{border-color:var(--ok);background:#E3F4E6}.mdots button.on{outline:3px solid var(--ce);outline-offset:1px}.mdots span{font-size:14px;color:var(--muted);margin-left:4px}</style>
+<style>
+.garden{position:relative;height:400px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(#FFF4E6 0%,#FFF9DB 68%,#E9ECEF 68%);touch-action:none;user-select:none}
+.garden video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:.9}
+.garden svg.plant{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);height:76%;width:auto;pointer-events:none}
+.garden canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.tok{position:absolute;left:0;top:0;z-index:4;display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 10px;border-radius:14px;background:#fff;border:2px solid var(--line);box-shadow:0 4px 12px rgba(27,36,48,.12);font-weight:700;font-size:13px;cursor:grab;will-change:transform;text-align:center;line-height:1.2}
+.tok .e{font-size:30px;line-height:1.1}
+.tok.held{cursor:grabbing;border-color:var(--ce);box-shadow:0 8px 20px rgba(217,72,15,.3);z-index:6}
+.leafbox{position:absolute;z-index:3;border:3px dashed rgba(217,72,15,.65);border-radius:50%;pointer-events:none;transition:background .3s,border-color .3s}
+.leafbox.hot{border-color:var(--ce);background:rgba(217,72,15,.12)}
+.garden.real .plant{visibility:hidden}.garden.real video{opacity:1}.garden.real .leafbox{border-color:#fff;border-width:4px;box-shadow:0 0 0 3px rgba(217,72,15,.85)}
+.leafbox.glow{background:rgba(255,224,102,.4);border-color:#F59F00}
+.inleaf{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-height:36px}
+.inleaf span{border:1.5px solid var(--line);border-radius:999px;padding:2px 10px;background:#fff;font-weight:700;font-size:14px}
+.eqn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-family:var(--f-d);font-weight:800;font-size:clamp(16px,2.6vw,22px);padding:12px;border-radius:12px;background:var(--cs)}
+.eqn .t{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 12px;text-align:center}
+.eqn .t.miss{border-color:var(--bad);background:#FFE3E3;text-decoration:line-through}
+.eqn .t.have{border-color:var(--ok);background:#E3F4E6}
+.eqn .arrow{display:flex;flex-direction:column;align-items:center;font-size:13px;font-family:var(--f-b);font-weight:700;color:var(--muted)}
+.eqn .arrow b{font-size:24px;color:var(--ink)}
+.scene{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:12px}
+.scene .big{font-size:42px}
+</style>
+<div class="top"><div class="wrap">
+  <a class="home" href="contoh.html" title="Kembali ke menu contoh">🏠 Menu</a><button class="home" id="resetAll" type="button" data-key="makmal-telur-dadar-t3-v1,makmal-daun-v1" title="Padam kemajuan dan mula semula">🔄 Mula semula</button><span class="brand">Makmal Telur Dadar</span>
+  <nav class="ph" aria-label="Fasa Kolb">
+    <button class="phb" data-p="0" aria-current="true"><span class="n">1</span>Alami</button>
+    <button class="phb" data-p="1"><span class="n">2</span>Renung</button>
+    <button class="phb" data-p="2"><span class="n">3</span>Faham</button>
+    <button class="phb" data-p="3"><span class="n">4</span>Cuba</button>
+  </nav>
+  <span class="stars" id="stars">★ 0</span><span class="stars" id="badges" title="Lencana">🏅 0</span>
+</div></div>
+
+<main class="wrap" id="app">
+  <header class="hero">
+    <span class="muted" style="font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px">Kemahiran Hidup Tahun 3 · Masakan · Cara Masak Telur Dadar</span>
+    <h1>Makmal Telur Dadar Tahun 3 [TAMBAHAN AI]</h1>
+    <p class="muted">Main dahulu, fikir kemudian. Aplikasi ini membawa kamu melalui empat fasa: alami, renung, faham dan cuba.</p>
+  </header>
+
+  <section class="panel" data-p="0" id="p0">
+    <span class="eyebrow">Fasa 1 · Alami (pengalaman konkrit)</span>
+    <div class="guide"><span class="av">CK</span><p><b class="who">Cikgu Kuali / Chef Cilik [TAMBAHAN AI]</b><span id="g0">Selamat datang! Bahan-bahan sedang terapung di sekeliling kuali. Seret bahan yang betul ke dalam kuali, kemudian tekan "Uji kuali".</span></p></div>
+    <div class="row">
+      <div class="mode2"><button class="btn big" id="startBtn">✋ Mula: seret dengan jari / tetikus</button><button class="btn big" style="--c:var(--ar)" id="camBtn">📷 Mula: kamera + gerak tangan</button></div>
+      <span class="muted" id="camStat" style="font-size:14.5px"></span>
+    </div>
+    <div class="missions" id="missions"></div>
+    <div class="garden" id="garden">
+      <video id="vid" playsinline muted hidden></video>
+      <!-- Ilustrasi kuali [TAMBAHAN AI] -->
+      <svg class="plant" viewBox="0 0 320 260" aria-hidden="true">
+        <rect x="20" y="132" width="90" height="22" rx="10" fill="#495057"/>
+        <ellipse cx="185" cy="145" rx="115" ry="72" fill="#343A40" stroke="#212529" stroke-width="6"/>
+        <ellipse id="bigLeaf" cx="185" cy="145" rx="92" ry="54" fill="#FCC419" stroke="#E67700" stroke-width="4"/>
+        <ellipse cx="185" cy="145" rx="56" ry="30" fill="#FFE066" opacity=".65"/>
+      </svg>
+      <div class="leafbox" id="leafbox"></div>
+      <div id="toks"></div>
+      <canvas id="fx"></canvas>
+    </div>
+    <div class="row" id="realRow" hidden><button class="btn ghost sm" id="realBtn" aria-pressed="false">🍳 Mod kuali sebenar [TAMBAHAN AI]</button><span class="muted" id="realTip" style="font-size:14.5px">Lukisan kuali disembunyikan; halakan kawasan sasaran ke kuali/meja kerja kamu.</span></div>
+    <div class="row" style="justify-content:space-between">
+      <div class="inleaf" id="inleaf"><span class="muted" style="border:0;background:none">Dalam kuali: kosong</span></div>
+      <div class="row"><button class="btn" id="testBtn">Uji kuali</button><button class="btn ghost sm" id="emptyBtn">Kosongkan kuali</button></div>
+    </div>
+    <p class="muted" style="font-size:14.5px">Seret bahan dengan jari atau tetikus ke dalam kawasan bergaris pada kuali. Dengan kamera: cubit (ibu jari + telunjuk) untuk memegang, buka jari untuk melepaskan.</p>
+    <div id="fb0"></div>
+  </section>
+
+  <section class="panel" data-p="1" id="p1" hidden>
+    <span class="eyebrow">Fasa 2 · Renung (pemerhatian reflektif)</span>
+    <div class="guide"><span class="av">CK</span><p><b class="who">Cikgu Kuali / Chef Cilik [TAMBAHAN AI]</b>Setiap kali kamu menguji kuali, keputusannya dicatat. Lihat semula: bahan apakah yang sentiasa ada apabila telur dadar berjaya?</p></div>
+    <div class="card"><h3>Log percubaan kamu</h3><div class="tbl"><table><thead><tr><th>#</th><th>Telur</th><th>Minyak masak</th><th>Garam</th><th>Bahan &amp; alat lain</th><th>Hasil</th></tr></thead><tbody id="logBody"></tbody></table></div></div>
+    <div class="card" id="roQ"></div>
+    <div class="card">
+      <h3>Refleksi suara atau bertulis</h3>
+      <textarea id="roText" placeholder="Tulis atau tekan butang mikrofon dan bercakap."></textarea>
+      <div class="row"><button class="mic" id="roMic">🎤 Cakap</button><button class="btn sm" id="roCheck">Semak refleksi</button><span class="muted" id="roMicStat" style="font-size:14px"></span></div><div id="roTxtFb"></div>
+    </div>
+    <div class="row"><button class="btn" data-go="2">Teruskan ke Faham</button></div>
+  </section>
+
+  <section class="panel" data-p="2" id="p2" hidden>
+    <span class="eyebrow">Fasa 3 · Faham (konsep abstrak)</span>
+    <div class="guide"><span class="av">CK</span><p><b class="who">Cikgu Kuali / Chef Cilik [TAMBAHAN AI]</b>Konsep ini dinamakan <b>Formula Asas Telur Dadar</b>: gabungan bahan utama, perasa ringkas, media anti-lekat dan alat masak [TAMBAHAN AI].</p></div>
+    <div class="eqn" id="eqn"></div>
+    <p>Bahan memasak yang digunakan ialah <b>telur</b>, <b>bawang</b>, <b>cili merah</b>, <b>garam</b> dan <b>minyak masak</b>, manakala peralatan ialah <b>kuali</b>, <b>sudip</b> dan <b>dapur memasak</b>.</p>
+    <div class="card">
+      <h3>Percubaan kamu, dalam bentuk konsep</h3>
+      <div class="opts" id="mapPick"></div>
+      <p id="mapNote"></p>
+    </div>
+    <div class="card">
+      <h3>Terangkan dengan suara sendiri</h3>
+      <p class="muted">Bagaimanakah cara memasak telur dadar dengan betul? [TAMBAHAN AI]</p>
+      <textarea id="acText" placeholder="Tekan mikrofon dan terangkan, atau taip di sini."></textarea>
+      <div class="row"><button class="mic" id="acMic">🎤 Cakap</button><button class="btn sm" id="acCheck">Semak penerangan</button><span class="muted" id="acMicStat" style="font-size:14px"></span></div>
+      <div id="acFb"></div>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h3>Kuiz Adaptif AIAdaptif (9 soalan dalam bank)</h3><span class="level" id="qLvl">Aras <i class="on"></i><i></i><i></i></span></div>
+      <div class="aiaBox"></div>
+      <!-- Elemen kosong wajib untuk AIAdaptif.kuiz -->
+      <div id="aiQuizHost"></div>
+      <p class="muted" style="font-size:14.5px" id="qProg">Soalan 1 daripada 8</p>
+      <p id="qText"></p>
+      <div class="opts" id="qOpts"></div>
+      <div id="qFb"></div>
+      <div class="row"><button type="button" class="qhint" id="qHint">💡 Petunjuk</button><button class="btn sm" id="qNext" hidden>Soalan seterusnya</button></div>
+    </div>
+    <div class="row"><button class="btn" data-go="3">Teruskan ke Cuba</button></div>
+  </section>
+
+  <section class="panel" data-p="3" id="p3" hidden>
+    <span class="eyebrow">Fasa 4 · Cuba (uji kaji aktif)</span>
+    <div class="guide"><span class="av">CK</span><p><b class="who">Cikgu Kuali / Chef Cilik [TAMBAHAN AI]</b>Kini situasi baharu dalam kehidupan sebenar. <b>Ramal dahulu</b>, kemudian uji [TAMBAHAN AI].</p></div>
+    <div class="aiaBox"></div>
+    <div class="chal" id="chalList"></div>
+    <div class="card">
+      <h3 id="cTitle"></h3>
+      <div class="scene"><span class="big" id="cIcon"></span><p id="cDesc" style="flex:1 1 240px"></p></div>
+      <div id="cAsk" class="sliders"></div>
+      <div class="row"><button class="btn" id="cTest">Uji</button></div>
+      <div id="cFb"></div>
+    </div>
+    <div class="card">
+      <h3>Bukti: pengalaman menjadi pengetahuan</h3>
+      <div class="evidence">
+        <div><b id="evDone">0/3</b>situasi selesai</div>
+        <div><b id="evAcc">–</b>ramalan tepat</div>
+        <div><b id="evQuiz">–</b>kuiz konsep betul</div>
+        <div><b id="evTrials">0</b>percubaan dalam fasa Alami</div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const KEY="makmal-telur-dadar-t3-v1";let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){S={};}
+S.stars=S.stars||0;S.log=S.log||[];S.mis=S.mis||{};S.phase=S.phase||0;S.done=S.done||{};S.quiz=S.quiz||{ok:0,n:0};S.chal=S.chal||{};S.preds=S.preds||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+let tT;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(tT);tT=setTimeout(()=>e.classList.remove("show"),2600);}
+const PRAISE=["Hebat!","Syabas!","Bagus sekali!","Tepat!","Cemerlang!"];const pr=()=>PRAISE[Math.floor(Math.random()*PRAISE.length)];
+function star(n){S.stars+=n;save();$("#stars").textContent="★ "+S.stars;}
+
+/* ===== Sokongan Dialog (Oinas-Kukkonen & Harjumaa, 2009): pencetus, peringatan, cadangan, pujian, ganjaran ===== */
+const SD_L={pencetus:"Pencetus",peringatan:"Peringatan",cadangan:"Cadangan",pujian:"Pujian",ganjaran:"Ganjaran"};
+const SD_IH=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML");
+const sdChip=t=>`<span class="sd sd-${t}">${SD_L[t]}</span> `;
+function sd(type,html){const p=document.querySelector('.panel:not([hidden]) .guide p');if(!p)return;let t=p.querySelector('span[id]');
+  if(!t){const who=p.querySelector('.who');const rest=[...p.childNodes].filter(n=>n!==who);t=document.createElement('span');t.id="sdg"+Math.random().toString(36).slice(2,7);rest.forEach(n=>t.appendChild(n));p.appendChild(t);}
+  SD_IH.set.call(t,sdChip(type)+html);}
+(function(){const g=document.getElementById("g0");if(!g)return;
+  Object.defineProperty(g,"innerHTML",{configurable:true,get(){return SD_IH.get.call(g);},set(v){v=String(v);SD_IH.set.call(g,v.startsWith('<span class="sd ')?v:sdChip("cadangan")+v);}});
+  Object.defineProperty(g,"textContent",{configurable:true,get(){return g.innerText;},set(v){SD_IH.set.call(g,sdChip("cadangan")+String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;"));}});})();
+S.badges=S.badges||[];
+function badgeUI(){const b=document.getElementById("badges");if(b)b.textContent="🏅 "+S.badges.length;}
+function award(name){if(S.badges.includes(name))return;S.badges.push(name);save();badgeUI();sd("ganjaran",`Tahniah! Kamu menerima lencana <b>${name}</b>.`);toast("🏅 Ganjaran: lencana "+name);}
+document.addEventListener("DOMContentLoaded",badgeUI);setTimeout(badgeUI,0);
+setTimeout(()=>{const b=document.getElementById("badges");if(b)b.onclick=()=>toast(S.badges.length?"Lencana kamu: "+S.badges.join(", "):"Belum ada lencana. Selesaikan misi untuk mendapatkannya.");},0);
+function sdIdle(getMsg){let last=Date.now(),sent=false;["pointerdown","keydown","input"].forEach(ev=>document.addEventListener(ev,()=>{last=Date.now();sent=false;},true));
+  setInterval(()=>{if(sent||document.hidden||Date.now()-last<25000)return;const m=getMsg();if(!m)return;sent=true;sd("peringatan",m);toast("Peringatan: "+m.replace(/<[^>]+>/g,""));},5000);}
+// Semak jawapan suara/bertulis + sebutan perkataan sasaran
+const TARGET_WORDS=["telur","bawang","cili","garam","minyak","kuali","sudip","dapur"];
+function checkPronunciation(text){const t=(text||"").toLowerCase();
+  const hit=TARGET_WORDS.filter(w=>new RegExp("\\b"+w+"\\b").test(t));
+  if(!hit.length)return "";
+  return `Sebutan/perkataan sasaran dikesan: <b>${hit.join(", ")}</b> (sebutan tepat).`;}
+function sdCheck(text,K,fbEl){const t=(text||"").toLowerCase();
+  if(t.trim().length<8){fbEl.innerHTML='<div class="fb info">Tulis atau cakap satu atau dua ayat dahulu.</div>';sd("cadangan","Cuba terangkan dalam satu atau dua ayat.");return 0;}
+  const got=K.filter(([,re])=>re.test(t)).map(([k])=>k),miss=K.filter(([,re])=>!re.test(t)).map(([k])=>k),good=got.length>=Math.min(2,K.length);
+  const pron=checkPronunciation(t);
+  fbEl.innerHTML=`<div class="fb ${good?"ok":"info"}">${good?"Bagus! ":""}Idea tepat: <b>${got.join(", ")||"belum ada idea utama"}</b>. ${pron}${miss.length?" Idea tertinggal: <b>"+miss.join(", ")+"</b>.":" Lengkap!"}</div>`;
+  if(good)sd("pujian",`Jawapan yang baik! Kamu menyebut ${got.join(", ")}.`);else sd("cadangan","Idea tertinggal: "+miss.join(", ")+".");
+  return got.length;}
+function sdTag(type){const p=document.querySelector('.panel:not([hidden]) .guide p');if(!p)return;let t=p.querySelector('span[id]');
+  if(t){if(!t.querySelector('.sd'))SD_IH.set.call(t,sdChip(type)+SD_IH.get.call(t));return;}
+  const who=p.querySelector('.who');const rest=[...p.childNodes].filter(n=>n!==who);t=document.createElement('span');t.id="sdg"+Math.random().toString(36).slice(2,7);rest.forEach(n=>t.appendChild(n));p.appendChild(t);t.insertAdjacentHTML('afterbegin',sdChip(type));}
+let MSEL=null;
+function misUI(el,MIS,done,opt){opt=opt||{};const n=MIS.filter(m=>done[m.id]).length;if(el._n!==n){el._n=n;MSEL=null;}
+  const cur=MIS.find(m=>!done[m.id]),f=MIS.find(m=>m.id===MSEL)||cur;let h;
+  if(!f)h=`<div class="mcur all"><span class="mlab">Semua ${MIS.length} misi selesai ✓</span><b>Tahniah! Teruskan ke fasa 2 Renung.</b><button class="btn ghost sm mreset" type="button">🔄 Mahu cuba lagi dari awal?</button></div>`;
+  else{const i=MIS.indexOf(f),st=opt.started&&opt.started();
+    h=`<div class="mcur ${done[f.id]?"isdone":""}"><span class="mlab">🎯 Misi ${i+1} daripada ${MIS.length}${done[f.id]?" · selesai ✓":f===cur?" · sekarang":""}</span><b class="mt">${f.t}</b>${f.h?`<p>💡 <b>Cara:</b> ${f.h}</p>`:""}${opt.extra&&f===cur?opt.extra(f):""}${!st&&opt.start?`<button class="btn sm mgo">▶ Mula misi ini</button>`:""}</div>`;}
+  h+=`<div class="mdots" role="group" aria-label="Pilih misi">${MIS.map((m,i)=>`<button class="${done[m.id]?"done":""} ${f&&m.id===f.id?"on":""}" data-m="${m.id}" aria-label="Misi ${i+1}">${i+1}${done[m.id]?" ✓":""}</button>`).join("")}<span>${n}/${MIS.length} selesai</span></div>`;
+  el.innerHTML=h;el.classList.add("mpanel");
+  el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{MSEL=b.dataset.m;misUI(el,MIS,done,opt);});
+  const rs=el.querySelector(".mreset");if(rs)rs.onclick=()=>{if(window.resetApp){window.resetApp();rs.textContent="Tekan 🔄 di atas sekali lagi untuk sahkan";}};
+  const g=el.querySelector(".mgo");if(g)g.onclick=()=>{opt.start();misUI(el,MIS,done,opt);};}
+
+/* ================= PUSTAKA AIAdaptif (Pautan Rasmi) ================= */
+const AIA_LIB=(typeof window.AIAdaptif==="object"&&window.AIAdaptif)?window.AIAdaptif:null;
+function aiaState(){
+  if(AIA_LIB&&typeof AIA_LIB.tahap==="function"){
+    const raw=AIA_LIB.tahap()||{};
+    const lvl=Math.max(1,Math.min(3,raw.lvl||2));
+    const tier=raw.tier||(lvl===1?"novis":lvl===3?"mahir":"sederhana");
+    return Object.assign({ready:true,lvl,tier,score:raw.score||50,n:raw.n||0},raw);
+  }
+  return {ready:false,lvl:2,tier:"sederhana",score:50,n:0};
+}
+function aiaRecord(rec){
+  try{if(AIA_LIB&&typeof AIA_LIB.rekod==="function")AIA_LIB.rekod(rec);}catch(_){}
+  aiaUI();
+}
+const ARAS=["","Mudah","Sederhana","Sukar"];
+const FZ_N={novis:"Novis",sederhana:"Sederhana",mahir:"Mahir"};
+function aiaUI(){
+  const st=aiaState(),min=!!S.aiaMin;
+  document.querySelectorAll(".aiaBox").forEach(el=>{
+    const head=`<div class="aiah"><span class="sd sd-ai">AI Adaptif</span><b>Tahap kamu: ${FZ_N[st.tier]||ARAS[st.lvl]}</b><span class="aiaarr">→ aras disyorkan: <b>${ARAS[st.lvl]}</b></span><button type="button" class="aiamin" aria-expanded="${!min}">${min?"Tunjuk":"Sembunyi"}</button></div>`;
+    el.innerHTML=min
+      ?`<div class="aia mini">${head}</div>`
+      :`<div class="aia">${head}<p class="aian">Enjin logik kabur <b>AIAdaptif</b> melaraskan aras soalan dan cadangan cabaran berdasarkan ketepatan, petunjuk dan masa kamu [TAMBAHAN AI].</p></div>`;
+    const b=el.querySelector(".aiamin");if(b)b.onclick=()=>{S.aiaMin=!S.aiaMin;save();aiaUI();};
+  });
+}
+
+$("#stars").textContent="★ "+S.stars;
+function go(p){try{if(p!==0&&window.__handOff)window.__handOff();}catch(e){}setTimeout(()=>sdTag(["pencetus","peringatan","cadangan","pencetus"][p]),0);S.phase=p;save();$$(".panel").forEach(x=>x.hidden=+x.dataset.p!==p);$$(".phb").forEach(b=>b.setAttribute("aria-current",+b.dataset.p===p));
+  $$(".phb").forEach(b=>b.classList.toggle("done",!!S.done[b.dataset.p]));window.scrollTo({top:0,behavior:"smooth"});
+  if(p===0){layout();if(G.toks.length&&!G.toks[0].w)build();}if(p===1)renderRO();if(p===2)renderAC();if(p===3)renderAE();}
+$$(".phb").forEach(b=>b.onclick=()=>go(+b.dataset.p));$$("[data-go]").forEach(b=>b.onclick=()=>{S.done[S.phase]=true;go(+b.dataset.go);});
+
+/* ================= FASA 1: ALAMI (MAKMAL TELUR DADAR) ================= */
+const ITEMS=[
+  {k:"telur",e:"🥚",n:"Telur",need:1},
+  {k:"bawang",e:"🧅",n:"Bawang",need:1},
+  {k:"cili",e:"🌶️",n:"Cili merah",need:1},
+  {k:"garam",e:"🧂",n:"Garam",need:1},
+  {k:"minyak",e:"🫗",n:"Minyak masak",need:1},
+  {k:"kuali",e:"🍳",n:"Kuali",need:1},
+  {k:"sudip",e:"🥄",n:"Sudip",need:1},
+  {k:"dapur",e:"🔥",n:"Dapur memasak",need:1}
+];
+const NAME=Object.fromEntries(ITEMS.map(i=>[i.k,i.n]));
+const garden=$("#garden"),fx=$("#fx"),fctx=fx.getContext("2d");
+const G={toks:[],held:null,leaf:new Set(),parts:[],glow:0};
+let started=false;
+function leafRect(){const svg=$("svg.plant"),r=svg.getBoundingClientRect(),gr=garden.getBoundingClientRect(),sc=r.height/260;return {x:r.left-gr.left+92*sc,y:r.top-gr.top+90*sc,w:186*sc,h:110*sc};}
+function layout(){const d=window.devicePixelRatio||1;fx.width=garden.clientWidth*d;fx.height=garden.clientHeight*d;fctx.setTransform(d,0,0,d,0,0);
+  const L=leafRect(),lb=$("#leafbox");lb.style.left=L.x+"px";lb.style.top=L.y+"px";lb.style.width=L.w+"px";lb.style.height=L.h+"px";}
+window.addEventListener("resize",layout);
+function build(){$("#toks").innerHTML="";const W=garden.clientWidth,H=garden.clientHeight;
+  G.toks=ITEMS.filter(i=>!G.leaf.has(i.k)).map((it,n)=>{const el=document.createElement("div");el.className="tok";el.innerHTML=`<span class="e">${it.e}</span>${it.n}`;$("#toks").appendChild(el);
+    const side=n%2===0;const t={it,el,w:el.offsetWidth,h:el.offsetHeight,x:side?10+Math.random()*(W*0.24):W*0.72+Math.random()*(W*0.2),y:18+Math.random()*(H*0.52),vx:(Math.random()-.5)*40,vy:(Math.random()-.5)*40,wob:Math.random()*6};
+    el.addEventListener("pointerdown",e=>{if(!started)return;e.preventDefault();garden.setPointerCapture&&garden.setPointerCapture(e.pointerId);grab(t,e.clientX-garden.getBoundingClientRect().left,e.clientY-garden.getBoundingClientRect().top);});return t;});}
+function grab(t,x,y){if(G.held)return;G.held=t;t.ox=x-t.x;t.oy=y-t.y;t.el.classList.add("held");}
+function inLeaf(x,y){const L=leafRect();return x>L.x&&x<L.x+L.w&&y>L.y&&y<L.y+L.h;}
+function moveHeld(x,y){const t=G.held;if(!t)return;t.x=x-t.ox;t.y=y-t.oy;$("#leafbox").classList.toggle("hot",inLeaf(x,y));}
+function release(x,y){const t=G.held;if(!t)return;G.held=null;t.el.classList.remove("held");$("#leafbox").classList.remove("hot");
+  if(inLeaf(x,y)){G.leaf.add(t.it.k);t.el.remove();G.toks=G.toks.filter(k=>k!==t);renderLeaf();toast(t.it.n+" dimasukkan ke dalam kuali");}}
+const gpos=e=>{const r=garden.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};};
+garden.addEventListener("pointermove",e=>{if(G.held&&!(hand&&hand.on)){const p=gpos(e);moveHeld(p.x,p.y);}});
+garden.addEventListener("pointerup",e=>{if(G.held&&!hand.on){const p=gpos(e);release(p.x,p.y);}});
+garden.addEventListener("pointercancel",()=>{if(G.held&&!hand.on)release(-1,-1);});
+function renderLeaf(){$("#inleaf").innerHTML=G.leaf.size?"<b style='font-size:14px'>Dalam kuali:</b>"+[...G.leaf].map(k=>`<span>${ITEMS.find(i=>i.k===k).e} ${NAME[k]}</span>`).join(""):`<span class="muted" style="border:0;background:none">Dalam kuali: kosong</span>`;}
+$("#realBtn").onclick=()=>{const on=!$("#garden").classList.contains("real");$("#garden").classList.toggle("real",on);$("#realBtn").setAttribute("aria-pressed",on);$("#realBtn").textContent=on?"🍳 Mod lukisan kuali [TAMBAHAN AI]":"🍳 Mod kuali sebenar [TAMBAHAN AI]";if(on)sd("cadangan","Mod kuali sebenar aktif. Pastikan kuali berada dalam kawasan putus-putus.");};
+$("#emptyBtn").onclick=()=>{G.leaf.clear();renderLeaf();build();$("#leafbox").classList.remove("glow");};
+$("#startBtn").onclick=()=>{started=true;$("#startBtn").hidden=true;sd("pencetus","Misi 1: Masukkan telur, bawang, cili merah, garam, minyak masak, kuali, sudip dan dapur memasak ke dalam sasaran, lalu tekan Uji kuali.");toast("Misi 1 dimulakan");renderMissions();};
+const MIS=[
+  {id:"m1",t:"Masukkan semua bahan & peralatan telur dadar",h:"Seret Telur, Bawang, Cili merah, Garam, Minyak masak, Kuali, Sudip dan Dapur memasak, lalu tekan <b>Uji kuali</b>.",ok:r=>r.ok},
+  {id:"m2",t:"Uji tanpa minyak masak",h:"Kosongkan kuali, masukkan semua item kecuali Minyak masak, lalu uji.",ok:r=>!r.minyak&&r.telur},
+  {id:"m3",t:"Uji tanpa peralatan memasak lengkap",h:"Pastikan Kuali, Sudip dan Dapur memasak diuji perbezaannya.",ok:r=>r.telur&&r.minyak&&!(r.kuali&&r.sudip&&r.dapur)},
+  {id:"m4",t:"Lengkapkan semula set penuh telur dadar",h:"Masukkan Telur, Bawang, Cili merah, Garam, Minyak masak, Kuali, Sudip dan Dapur memasak.",ok:r=>r.ok&&r.o.length>=5}
+];
+function renderMissions(){misUI($("#missions"),MIS,S.mis,{started:()=>started,start:()=>{if(!started)$("#startBtn").click();}});}
+function photo(set){
+  return ["telur","bawang","cili","garam","minyak","kuali","sudip","dapur"].every(k=>set.has(k));
+}
+function missingImpact(set){
+  const notes=[];
+  if(!set.has("telur"))notes.push("Tanpa telur: Gagal");
+  if(!set.has("bawang"))notes.push("Tanpa bawang: Kurang aroma/bahan");
+  if(!set.has("cili"))notes.push("Tanpa cili merah: Tiada rasa pedas");
+  if(!set.has("garam"))notes.push("Tanpa garam: Tawar/kurang perisa");
+  if(!set.has("minyak"))notes.push("Tanpa minyak masak: Gagal/melekat");
+  if(!set.has("kuali"))notes.push("Tanpa kuali: Gagal");
+  if(!set.has("sudip"))notes.push("Tanpa sudip: Sukar membalikkan telur");
+  if(!set.has("dapur"))notes.push("Tanpa dapur memasak: Gagal");
+  return notes;
+}
+$("#testBtn").onclick=()=>{if(!started){toast("Pilih cara bermula dahulu (butang ✋ atau 📷)");return;}if(!G.leaf.size){toast("Masukkan sekurang-kurangnya satu bahan ke dalam kuali");return;}
+  const ok=photo(G.leaf),r={c:G.leaf.has("telur"),a:G.leaf.has("minyak"),g:G.leaf.has("garam"),telur:G.leaf.has("telur"),minyak:G.leaf.has("minyak"),kuali:G.leaf.has("kuali"),sudip:G.leaf.has("sudip"),dapur:G.leaf.has("dapur"),o:[...G.leaf].filter(k=>!["telur","minyak","garam"].includes(k)),ok};
+  S.log.push(r);if(S.log.length>40)S.log.shift();star(1);
+  const missNotes=missingImpact(G.leaf);
+  let msg;
+  if(ok){G.glow=2.5;spawn();$("#leafbox").classList.add("glow");msg="Telur dadar berjaya dimasak! Semua bahan dan peralatan lengkap.";}
+  else{$("#leafbox").classList.remove("glow");msg="Belum berjaya. "+missNotes.join(" · ");}
+  for(const m of MIS){if(!S.mis[m.id]&&m.ok(r)){S.mis[m.id]=true;star(2);msg=`${sdChip("pujian")}${pr()} Misi selesai: ${m.t}. ${ok?"Telur dadar berjaya.":"Semak bahan atau peralatan yang tiada."}`;break;}}
+  const left=MIS.filter(m=>!S.mis[m.id]).length;
+  $("#fb0").innerHTML=`<div class="fb ${ok?"ok":"info"}">${msg}</div>`+(left===0?`<div class="fb info" style="margin-top:8px"><b>Semua misi selesai!</b> Mari lihat semula log percubaan kamu. <button class="btn sm" style="--c:var(--ro)" id="toRO">Ke Renung</button></div>`:"");
+  if(left===0){S.done[0]=true;award("Chef Cilik Telur Dadar [TAMBAHAN AI]");const b=$("#toRO");if(b)b.onclick=()=>go(1);}
+  const nx=MIS.find(m=>!S.mis[m.id]);$("#g0").textContent=nx?"Misi seterusnya: "+nx.t:"Semua bahan dan peralatan sudah diuji. Mari ke fasa Renung.";
+  renderMissions();save();};
+function spawn(){const L=leafRect();for(let i=0;i<18;i++)G.parts.push({x:L.x+L.w*(0.25+Math.random()*0.5),y:L.y+L.h*(0.2+Math.random()*0.5),vy:-30-Math.random()*50,vx:(Math.random()-.5)*20,r:4+Math.random()*6,life:1+Math.random(),k:i<4?"food":"o2"});}
+let last=performance.now();
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;const W=garden.clientWidth,H=garden.clientHeight;if(!W){requestAnimationFrame(loop);return;}
+  fctx.clearRect(0,0,W,H);
+  G.toks.forEach(k=>{if(k===G.held)return;k.x+=k.vx*dt;k.y+=k.vy*dt;k.wob+=dt*2;if(k.x<6){k.x=6;k.vx=Math.abs(k.vx);}if(k.x+k.w>W-6){k.x=W-6-k.w;k.vx=-Math.abs(k.vx);}
+    if(k.y<6){k.y=6;k.vy=Math.abs(k.vy);}if(k.y+k.h>H*0.7){k.y=H*0.7-k.h;k.vy=-Math.abs(k.vy);}
+    if(Math.hypot(k.vx,k.vy)<15){k.vx+=(Math.random()-.5)*14;k.vy+=(Math.random()-.5)*14;}});
+  G.toks.forEach(k=>{const rot=k===G.held?0:Math.sin(k.wob)*0.06;k.el.style.transform=`translate(${k.x}px,${k.y}px) rotate(${rot}rad)${k===G.held?" scale(1.08)":""}`;});
+  G.parts=G.parts.filter(p=>(p.life-=dt*0.5)>0);G.parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;fctx.globalAlpha=Math.min(1,p.life);
+    if(p.k==="o2"){fctx.strokeStyle="#E67700";fctx.lineWidth=2;fctx.beginPath();fctx.arc(p.x,p.y,p.r,0,Math.PI*2);fctx.stroke();}
+    else{fctx.font="22px serif";fctx.textAlign="center";fctx.fillText("🍳",p.x,p.y);}});fctx.globalAlpha=1;
+  if(hand.on&&hand.pts){hand.draw(fctx,t);if(G.held&&hand.x!=null){fctx.save();fctx.strokeStyle="#F59E0B";fctx.lineWidth=2.5;fctx.setLineDash([8,6]);fctx.beginPath();fctx.moveTo(hand.x,hand.y);fctx.lineTo(G.held.x+G.held.w/2,G.held.y+G.held.h/2);fctx.stroke();fctx.restore();}}
+  if(!started){fctx.fillStyle="rgba(27,36,48,.5)";fctx.fillRect(0,0,W,H);fctx.fillStyle="#fff";fctx.font="800 22px 'Bricolage Grotesque',sans-serif";fctx.textAlign="center";fctx.fillText("Pilih cara bermula di atas",W/2,H/2);}
+  trackHand();requestAnimationFrame(loop);}
+
+/* ===== Modul tangan AI (MediaPipe Hands / HandLandmarker): kamera, 21 titik sendi, cubit ===== */
+const HAND_LINKS=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+function camErr(e){const n=e&&e.name||"",m=e&&e.message||String(e);
+  if(n==="NotAllowedError"||n==="SecurityError")return "kebenaran kamera disekat";
+  if(n==="NotReadableError"||n==="TrackStartError"||/could not start|in use/i.test(m))return "kamera sedang digunakan aplikasi lain";
+  if(n==="NotFoundError"||n==="OverconstrainedError")return "tiada kamera dijumpai";
+  if(/import|fetch|network|Failed to load/i.test(m))return "AI pengesan tangan gagal dimuat";
+  return m;}
+async function makeLandmarker(vision,fs){const opt=d=>({baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",delegate:d},runningMode:"VIDEO",numHands:1});
+  try{return await vision.HandLandmarker.createFromOptions(fs,opt("GPU"));}catch(e){return await vision.HandLandmarker.createFromOptions(fs,opt("CPU"));}}
+function makeHand(box,video){
+  const H={on:false,pts:null,x:null,y:null,pinch:false,was:false,hl:null,lastT:-1};
+  H.start=async(stat)=>{H.cancel=false;H.starting=true;try{await H._start(stat);}finally{H.starting=false;}};
+  const CX=()=>{if(H.cancel)throw new Error("dibatalkan");};
+  H._start=async(stat)=>{
+    if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("kamera memerlukan pautan https");
+    stat("Membuka kamera…");
+    let stream;try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:640,height:480},audio:false});}catch(e){throw new Error(camErr(e));}
+    if(H.cancel){stream.getTracks().forEach(t=>t.stop());CX();}video.srcObject=stream;video.hidden=false;await video.play();CX();
+    stat("Memuatkan AI pengesan tangan…");
+    let vision;try{vision=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14");}catch(e){throw new Error(camErr(new Error("import "+(e&&e.message))));}
+    const fs=await vision.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+    H.hl=await makeLandmarker(vision,fs);
+    if(H.cancel){H.stop();CX();}
+    H.on=true;
+  };
+  H.stop=()=>{H.cancel=true;H.on=false;H.pts=null;H.x=null;H.pinch=false;try{const s=video.srcObject;if(s)s.getTracks().forEach(t=>t.stop());}catch(e){}video.srcObject=null;video.hidden=true;try{if(H.hl)H.hl.close();}catch(e){}H.hl=null;};
+  H.update=(thr)=>{H.was=H.pinch;
+    if(!H.on||!H.hl||video.readyState<2||video.currentTime===H.lastT)return false;H.lastT=video.currentTime;
+    const res=H.hl.detectForVideo(video,performance.now());
+    if(!res.landmarks||!res.landmarks.length){H.pts=null;H.x=null;H.pinch=false;return true;}
+    const W=box.clientWidth,Hh=box.clientHeight,vw=video.videoWidth||640,vh=video.videoHeight||480,sc=Math.max(W/vw,Hh/vh),ox=(W-vw*sc)/2,oy=(Hh-vh*sc)/2;
+    H.pts=res.landmarks[0].map(p=>({x:W-(p.x*vw*sc+ox),y:p.y*vh*sc+oy}));
+    const a=H.pts[4],b=H.pts[8],w=H.pts[0];H.x=(a.x+b.x)/2;H.y=(a.y+b.y)/2;
+    const span=Math.hypot(w.x-H.pts[9].x,w.y-H.pts[9].y)||1;
+    const tips=[8,12,16,20].map(k=>Math.hypot(H.pts[k].x-w.x,H.pts[k].y-w.y)).reduce((s,v)=>s+v,0)/4;
+    H.pinch=Math.hypot(a.x-b.x,a.y-b.y)<(thr||45)||tips<span*1.05;return true;};
+  H.draw=(ctx,t)=>{if(!H.on||!H.pts)return;const col=H.pinch?"#F59E0B":"#06B6D4";ctx.save();
+    ctx.strokeStyle=col;ctx.lineWidth=3;ctx.shadowColor=col;ctx.shadowBlur=8;
+    HAND_LINKS.forEach(([i,j])=>{ctx.beginPath();ctx.moveTo(H.pts[i].x,H.pts[i].y);ctx.lineTo(H.pts[j].x,H.pts[j].y);ctx.stroke();});
+    ctx.fillStyle="#fff";H.pts.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,Math.PI*2);ctx.fill();});ctx.shadowBlur=0;
+    const r=H.pinch?13+Math.sin((t||0)/120)*3:22;ctx.lineWidth=3;ctx.beginPath();ctx.arc(H.x,H.y,r,0,Math.PI*2);ctx.stroke();
+    if(H.pinch){ctx.fillStyle="rgba(245,158,11,.25)";ctx.fill();}
+    ctx.font="700 12px 'Atkinson Hyperlegible',sans-serif";ctx.textAlign="center";ctx.fillStyle=col;ctx.fillText(H.pinch?"✊ MEMEGANG":"🖐️ SEDIA",H.x,H.y-r-8);ctx.restore();};
+  return H;
+}
+const hand=makeHand(garden,$("#vid"));
+function trackHand(){if(!hand.update(45))return;
+  if(hand.x==null){if(G.held)release(-1,-1);return;}
+  if(hand.pinch&&!hand.was&&started){let best=null,bd=1e9;G.toks.forEach(k=>{const d=Math.hypot(k.x+k.w/2-hand.x,k.y+k.h/2-hand.y);if(d<bd&&d<90){bd=d;best=k;}});if(best)grab(best,hand.x,hand.y);}
+  if(hand.pinch&&G.held)moveHeld(hand.x,hand.y);
+  if(!hand.pinch&&hand.was&&G.held)release(hand.x,hand.y);}
+$("#camBtn").onclick=async()=>{const st=$("#camStat");
+  try{await hand.start(t=>st.textContent=t);if(!started)$("#startBtn").click();$("#realRow").hidden=false;st.textContent="Gerak tangan aktif: cubit bahan untuk memegang, buka jari untuk melepaskan.";}
+  catch(e){if(e&&e.message==="dibatalkan")return;st.textContent="Kamera tidak aktif ("+(e&&e.message?e.message:e)+"). Guna seret dengan jari/tetikus.";hand.on=false;}};
+(function(){const cb=$("#camBtn");if(!cb)return;const orig=cb.onclick,lab=cb.innerHTML;const off=()=>{hand.stop();cb.innerHTML=lab;$("#realRow").hidden=true;$("#garden").classList.remove("real");$("#realBtn").setAttribute("aria-pressed","false");};cb.onclick=async(e)=>{if(hand.on||hand.starting){off();return;}cb.innerHTML="⏹ Tutup kamera";await orig(e);if(!hand.on&&!hand.starting)cb.innerHTML=lab;};window.__handOff=()=>{if(hand.on||hand.starting)off();};})();
+
+/* ================= FASA 2: RENUNG ================= */
+function sample(){if(S.log.length>=3)return S.log;return [
+  {c:1,a:1,g:1,o:["bawang","cili","kuali","sudip","dapur"],ok:true},
+  {c:1,a:0,g:1,o:["bawang","cili","kuali","sudip","dapur"],ok:false},
+  {c:0,a:1,g:1,o:["bawang","cili","kuali","sudip","dapur"],ok:false},
+  {c:1,a:1,g:0,o:["bawang","cili","kuali","sudip","dapur"],ok:false}
+];}
+const yn=v=>v?"✓":"–";
+function renderRO(){const d=sample(),own=S.log.length>=3;
+  $("#logBody").innerHTML=d.map((r,i)=>`<tr><td>${i+1}</td><td>${yn(r.c)}</td><td>${yn(r.a)}</td><td>${yn(r.g)}</td><td>${r.o.map(k=>NAME[k]).join(", ")||"–"}</td><td><b>${r.ok?"berjaya":"gagal"}</b></td></tr>`).join("")+(own?"":`<tr><td colspan="6" class="muted">Contoh data bahan &amp; peralatan yang ditetapkan.</td></tr>`);
+  const qs=[
+    {q:"Apa yang berubah apabila <b>minyak masak</b> tiada? (Kata kunci: gagal, melekat)",o:["Gagal, melekat","Tiada perubahan","Lebih manis"],a:0,why:"Tanpa minyak masak, telur berisiko melekat dan gagal."},
+    {q:"Apa yang berubah apabila <b>telur</b> tiada? (Kata kunci: gagal, tiada bahan utama)",o:["Gagal, tiada bahan utama","Lebih rangup","Sama sahaja"],a:0,why:"Telur ialah bahan utama telur dadar."},
+    {q:"Apakah fungsi <b>bawang, cili merah, garam, kuali, sudip dan dapur memasak</b>?",o:["Melengkapkan rasa dan proses memasak","Membersihkan pinggan","Menyejukkan peti"],a:0,why:"Semua bahan dan peralatan ini diperlukan mengikut set anda."}
+  ];
+  let i=0;const show=()=>{const q=qs[i];$("#roQ").innerHTML=`<h3>Renung ${i+1}/3</h3><p>${q.q}</p><div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join("")}</div><div id="roFb"></div>`;
+    $$("#roQ .opt").forEach(b=>b.onclick=()=>{if($("#roQ .right"))return;const ok=+b.dataset.k===q.a;b.classList.add(ok?"right":"wrong");if(!ok)$$("#roQ .opt")[q.a].classList.add("right");if(ok)star(1);
+      $("#roFb").innerHTML=`<div class="fb ${ok?"ok":"bad"}">${ok?pr():"Lihat semula log percubaan."} ${q.why}</div>`+(i<2?`<div class="row" style="margin-top:8px"><button class="btn sm" id="roNext">Soalan seterusnya</button></div>`:`<div class="fb info" style="margin-top:8px">Corak ditemui. Teruskan ke fasa Faham.</div>`);
+      const n=$("#roNext");if(n)n.onclick=()=>{i++;show();};if(i===2)S.done[1]=true;save();});};show();}
+function mic(btn,ta,stat,cb){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  btn.onclick=()=>{if(!SR){stat.textContent="Suara ke teks tidak disokong; taip sahaja.";return;}
+    try{const r=new SR();r.lang="ms-MY";r.interimResults=true;const base=ta.value?ta.value+" ":"";btn.classList.add("on");stat.textContent="Mendengar…";
+      r.onresult=e=>{let t="";for(const res of e.results)t+=res[0].transcript;ta.value=base+t;ta.dispatchEvent(new Event("input"));};
+      r.onerror=e=>{stat.textContent="Ralat mikrofon ("+e.error+"). Guna butang Semak untuk teks.";};
+      r.onend=()=>{btn.classList.remove("on");stat.textContent="Selesai. Menyemak jawapan…";if(cb)cb();};r.start();}catch(e){stat.textContent="Tidak dapat memulakan mikrofon.";}};}
+mic($("#roMic"),$("#roText"),$("#roMicStat"),()=>$("#roCheck").click());
+const RO_K=[
+  ["telur",/telur/],
+  ["minyak masak",/minyak/],
+  ["garam",/garam/],
+  ["melekat / hangus / tawar / gagal",/lekat|hangus|tawar|gagal|kurang rasa/]
+];
+$("#roCheck").onclick=()=>{const n=sdCheck($("#roText").value,RO_K,$("#roTxtFb"));if(n>=2&&!S.roStar){S.roStar=true;star(1);}};
+mic($("#acMic"),$("#acText"),$("#acMicStat"),()=>$("#acCheck").click());
+$("#roText").value=S.roText||"";$("#roText").oninput=()=>{S.roText=$("#roText").value;save();};
+
+/* ================= FASA 3: FAHAM + AIAdaptif.kuiz ================= */
+let mapSel=0;
+function eqn(r){const t=(label,have)=>`<span class="t ${r?(have?"have":"miss"):""}">${label}</span>`;
+  return `${t("🥚 Telur",r&&r.c)}<span>+</span>${t("🧅 Bawang",r&&r.o&&r.o.includes("bawang"))}<span>+</span>${t("🌶️ Cili merah",r&&r.o&&r.o.includes("cili"))}<span>+</span>${t("🧂 Garam",r&&r.g)}<span>+</span>${t("🫗 Minyak masak",r&&r.a)}<span class="arrow">🍳 kuali · 🥄 sudip · 🔥 dapur<b>→</b></span><span class="t">🍳 Telur dadar</span>`;}
+function renderAC(){const d=sample();if(mapSel>=d.length)mapSel=0;$("#eqn").innerHTML=eqn(null);
+  $("#mapPick").innerHTML=d.map((r,i)=>`<button class="opt" data-i="${i}" ${i===mapSel?'style="border-color:var(--ac);background:var(--ac-soft)"':""}>Percubaan ${i+1}</button>`).join("");
+  $$("#mapPick .opt").forEach(b=>b.onclick=()=>{mapSel=+b.dataset.i;renderAC();});
+  const r=d[mapSel];$("#eqn").innerHTML=eqn(r);const miss=[!r.c&&"telur",!r.a&&"minyak masak",!r.g&&"garam"].filter(Boolean);
+  $("#mapNote").innerHTML=r.ok?`Dalam percubaan ${mapSel+1}, bahan asas ada dan telur dadar berjaya.`:`Dalam percubaan ${mapSel+1}, <b>${miss.join(" dan ")}</b> tiada atau kurang lengkap.`;
+  $("#acText").value=S.acText||"";initAIQuiz();}
+$("#acCheck").onclick=()=>{const K=[["telur",/telur/],["bawang",/bawang/],["cili merah",/cili/],["garam",/garam/],["minyak masak",/minyak/],["kuali",/kuali/],["sudip",/sudip/],["dapur memasak",/dapur/]];
+  const n=sdCheck($("#acText").value,K,$("#acFb"));if(n>=3&&!S.acStar){S.acStar=true;star(2);}save();};
+
+const AI_SOALAN=[
+  {lvl:1,c:"bahan_utama",t:"Bahan utama telur dadar ialah…",o:["telur","bawang","cili merah","garam"],a:"telur",h:"Bahan asas yang dipecahkan untuk telur dadar."},
+  {lvl:1,c:"media_anti_lekat",t:"Bahan cecair untuk menggoreng ialah…",o:["minyak masak","garam","bawang","cili merah"],a:"minyak masak",h:"Dituang ke dalam kuali sebelum menggoreng."},
+  {lvl:1,c:"alat_masak",t:"Peralatan yang digunakan bersama kuali dan sudip ialah…",o:["dapur memasak","pembaris","berus gigi","baldi"],a:"dapur memasak",h:"Menghasilkan haba untuk memasak."},
+  {lvl:2,c:"penyediaan_adunan",t:"Bahan perisa dan penambah rasa dalam senarai anda ialah…",o:["garam, bawang dan cili merah","minyak masak sahaja","kuali dan sudip","dapur memasak"],a:"garam, bawang dan cili merah",h:"Semak senarai bahan memasak yang ditetapkan."},
+  {lvl:2,c:"kawalan_haba_minyak",t:"Apa yang berlaku jika tiada minyak masak di atas dapur memasak?",o:["Telur mudah melekat/gagal","Telur menjadi ais","Kuali mengecut","Sudip hilang"],a:"Telur mudah melekat/gagal",h:"Ingat log gagal di fasa Renung."},
+  {lvl:2,c:"perasa_asas",t:"Bahan manakah ada dalam senarai bahan memasak telur dadar anda?",o:["cili merah","sabun","air batu","tisu"],a:"cili merah",h:"Pilih bahan yang disenaraikan."},
+  {lvl:3,c:"analisis_log",t:"Peralatan lengkap untuk proses menggoreng ialah…",o:["kuali, sudip dan dapur memasak","kuali sahaja","sudip sahaja","dapur sahaja"],a:"kuali, sudip dan dapur memasak",h:"Gabungkan ketiga-tiga peralatan."},
+  {lvl:3,c:"ketepatan_bahan",t:"Jika bawang dan cili merah tertinggal daripada set penuh, apakah statusnya?",o:["Belum lengkap mengikut set penuh","Sudah lengkap","Tidak boleh dipukul","Kuali pecah"],a:"Belum lengkap mengikut set penuh",h:"Bandingkan dengan 8 item yang ditetapkan."},
+  {lvl:3,c:"urutan_proses",t:"Komponen manakah yang perlu ada bersama telur, bawang, cili merah dan garam?",o:["minyak masak, kuali, sudip dan dapur memasak","sabun dan tisu","air batu dan gula","tiada"],a:"minyak masak, kuali, sudip dan dapur memasak",h:"Semak semua bahan dan peralatan."}
+];
+const AI_PEMBETULAN={
+  bahan_utama:{t:"Bahan utama [TAMBAHAN AI]",d:"Padankan gambar telur dengan label bahan asas [TAMBAHAN AI]."},
+  media_anti_lekat:{t:"Media anti-lekat [TAMBAHAN AI]",d:"Bandingkan dua kad kuali (berminyak vs kering) [TAMBAHAN AI]."},
+  alat_masak:{t:"Alat masak [TAMBAHAN AI]",d:"Asingkan peralatan dapur daripada objek bukan dapur [TAMBAHAN AI]."},
+  penyediaan_adunan:{t:"Penyediaan adunan [TAMBAHAN AI]",d:"Susun 2 gambar (telur pecah → adunan sebati) [TAMBAHAN AI]."},
+  kawalan_haba_minyak:{t:"Kawalan haba & minyak [TAMBAHAN AI]",d:"Pilih kesan yang betul daripada senario api/minyak [TAMBAHAN AI]."},
+  perasa_asas:{t:"Perasa asas [TAMBAHAN AI]",d:"Tandakan perasa yang sesuai untuk telur dadar [TAMBAHAN AI]."},
+  analisis_log:{t:"Analisis log percubaan [TAMBAHAN AI]",d:"Bulatkan item yang hilang antara dua baris log [TAMBAHAN AI]."},
+  ketepatan_bahan:{t:"Ketepatan bahan [TAMBAHAN AI]",d:"Betulkan kad bahan yang tertukar [TAMBAHAN AI]."},
+  urutan_proses:{t:"Urutan proses [TAMBAHAN AI]",d:"Susun nombor 1–3 bagi langkah memasak [TAMBAHAN AI]."}
+};
+let aiQuizReady=false;
+function initAIQuiz(){
+  if(aiQuizReady)return;
+  if(AIA_LIB&&typeof AIA_LIB.kuiz==="function"){
+    try{
+      AIA_LIB.kuiz("#aiQuizHost",{
+        soalan:AI_SOALAN,
+        pembetulan:AI_PEMBETULAN,
+        jumlah:8,
+        mesej:(jenis,teks)=>{
+          const map={pencetus:"pencetus",peringatan:"peringatan",cadangan:"cadangan",pujian:"pujian",ganjaran:"ganjaran"};
+          sd(map[jenis]||"cadangan",`[${jenis}] ${teks}`);
+          if(jenis==="pujian"){S.quiz.ok++;S.quiz.n++;star(1);save();}
+          if(jenis==="cadangan"){S.quiz.n++;save();}
+          aiaUI();
+        }
+      });
+      aiQuizReady=true;
+      $("#qProg").hidden=true;$("#qText").hidden=true;$("#qOpts").hidden=true;$("#qHint").hidden=true;$("#qNext").hidden=true;
+      return;
+    }catch(_){}
+  }
+  // Sandaran jika skrip luaran tidak dapat dimuat pada persekitaran luar talian
+  let idx=0;
+  const renderFb=()=>{
+    const q=AI_SOALAN[idx%AI_SOALAN.length];
+    $("#qProg").textContent=`Soalan ${(idx%8)+1} daripada 8 (Aras ${q.lvl})`;
+    $("#qText").textContent=q.t;
+    $("#qOpts").innerHTML=q.o.map(opt=>`<button class="opt">${opt}</button>`).join("");
+    $$("#qOpts .opt").forEach(b=>b.onclick=()=>{
+      const ok=b.textContent===q.a;b.classList.add(ok?"right":"wrong");
+      S.quiz.n++;if(ok){S.quiz.ok++;star(1);sd("pujian",pr());}else{sd("cadangan",q.h);}
+      aiaRecord({ok,hints:ok?0:1,secs:15,exp:20,concept:q.c});
+      $("#qNext").hidden=false;save();
+    });
+    $("#qHint").onclick=()=>{sd("cadangan",q.h);};
+    $("#qNext").onclick=()=>{idx++;$("#qNext").hidden=true;$("#qFb").innerHTML="";renderFb();};
+  };
+  renderFb();
+}
+
+/* ================= FASA 4: CUBA (3 SITUASI DARI JADUAL) ================= */
+const CH=[
+  {id:"c1",lvl:1,h:"Semak kehadiran minyak masak.",t:"Situasi 1: Minyak masak habis",i:"🫗",d:"Minyak masak habis, hanya ada telur, bawang, cili merah dan garam. Ramal dahulu, kemudian uji.",yes:false,miss:"Minyak masak"},
+  {id:"c2",lvl:1,h:"Semak perasa asas.",t:"Situasi 2: Terlupa garam",i:"🧂",d:"Garam tertinggal tetapi telur, bawang, cili merah, minyak masak dan peralatan ada. Ramal dahulu, kemudian uji.",yes:false,miss:"Garam"},
+  {id:"c3",lvl:2,h:"Semak peralatan memasak.",t:"Situasi 3: Sudip atau dapur tiada",i:"🍳",d:"Kuali ada tetapi sudip atau dapur memasak tidak disediakan. Ramal dahulu, kemudian uji.",yes:false,miss:"Peralatan"}
+];
+const A={cur:null,t0:0,fails:0};
+function recC(){const L=aiaState().lvl,left=CH.filter(c=>!S.chal[c.id]);return left.sort((a,b)=>Math.abs(a.lvl-L)-Math.abs(b.lvl-L)||CH.indexOf(a)-CH.indexOf(b))[0]||null;}
+function renderAE(){$("#chalList").innerHTML=CH.map(c=>`<button data-id="${c.id}" class="${S.chal[c.id]?"done":""}" aria-pressed="${A.cur&&A.cur.id===c.id}"><b>${c.i} ${c.t}</b><small>Aras ${c.lvl}${recC()&&recC().id===c.id?" · 🧠 Disyorkan AI":""}</small></button>`).join("");
+  $$("#chalList button").forEach(b=>b.onclick=()=>pickC(CH.find(c=>c.id===b.dataset.id)));if(!A.cur)pickC(recC()||CH[0]);aiaUI();evidence();}
+function pickC(c){A.cur=c;A.t0=Date.now();A.fails=0;$$("#chalList button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===c.id));$("#cTitle").textContent=c.t;$("#cIcon").textContent=c.i;$("#cDesc").textContent=c.d;$("#cFb").innerHTML="";
+  const sel=(id,l,o)=>`<label style="display:flex;flex-direction:column;gap:2px;font-weight:700;font-size:14.5px">${l}<select id="${id}" style="font:inherit;padding:8px;border-radius:10px;border:1.5px solid var(--line)"><option value="">Pilih ramalan</option>${o.map(x=>`<option>${x}</option>`).join("")}</select></label>`;
+  $("#cAsk").innerHTML=sel("pA","Ramalan: adakah set ini lengkap?",["Ya","Tidak"])+sel("pB","Bahan/isu utama:",["Minyak masak","Garam","Peralatan","Tiada"]);}
+$("#cTest").onclick=()=>{const c=A.cur,a=$("#pA").value,b=$("#pB").value;if(!a||!b){$("#cFb").innerHTML=`<div class="fb info">Pilih kedua-dua ramalan dahulu sebelum menguji.</div>`;return;}
+  const ok=(a==="Ya")===c.yes&&b===c.miss;S.preds.push(ok?1:0);const first=!S.chal[c.id];
+  const secs=Math.max(1,Math.round((Date.now()-A.t0)/1000));
+  aiaRecord({ok,hints:A.fails,secs,exp:20,concept:c.id});
+  if(ok&&first){S.chal[c.id]=true;star(3);}if(!ok)A.fails++;
+  const all=CH.every(x=>S.chal[x.id]);if(all){S.done[3]=true;award("Pakar Telur Dadar [TAMBAHAN AI]");}save();
+  $("#cFb").innerHTML=`<div class="fb ${ok?"ok":"info"}">${ok?pr()+" Ramalan tepat.":"Ramalan belum tepat. Semak semula dan uji lagi."}</div>`;
+  if(ok)sd("pujian","Ramalan kamu tepat!");else sd("cadangan","Petunjuk: "+c.h);
+  renderAE();evidence();};
+function evidence(){$("#evDone").textContent=CH.filter(c=>S.chal[c.id]).length+"/3";const p=S.preds;$("#evAcc").textContent=p.length?Math.round(p.reduce((a,b)=>a+b,0)/p.length*100)+"%":"–";
+  $("#evQuiz").textContent=S.quiz.n?S.quiz.ok+"/"+S.quiz.n:"–";$("#evTrials").textContent=S.log.length;}
+
+/* Sokongan Dialog: peringatan lembut selepas 25 saat tiada tindakan */
+sdIdle(()=>{if(S.phase===0){if(!started)return "Tekan salah satu butang Mula untuk memulakan misi.";const nx=MIS.find(m=>!S.mis[m.id]);return nx?"Masih di situ? Cuba misi: "+nx.t:null;}
+  if(S.phase===1)return "Jangan lupa tulis atau cakap refleksi kamu, kemudian tekan Semak refleksi.";
+  if(S.phase===2)return "Cuba jawab kuiz atau semak penerangan kamu dengan butang Semak.";
+  const c=CH.find(x=>!S.chal[x.id]);return c?"Satu lagi situasi menunggu kamu: "+c.t+".":null;});
+layout();build();renderLeaf();requestAnimationFrame(loop);go(S.phase||0);
+})();
+</script>
+
+<style>
+.credit{max-width:1100px;margin:28px auto 0;padding:18px 16px 26px;border-top:1.5px solid var(--line,#D9DED3);text-align:center;font-size:13.5px;line-height:1.55;color:var(--muted,#5C6670)}
+.credit p{margin:2px 0}.credit b{color:var(--ink,#1B2430)}
+.credit a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.credit .logos{display:flex;gap:18px;justify-content:center;align-items:center;margin-bottom:8px}
+.credit .logos img{height:46px;width:auto;object-fit:contain}
+.credit .lic{font-size:12.5px}
+.bAR{color:#D9480F}.bAI{color:#1864AB}
+.home{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:14.5px;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.home{cursor:pointer;font-family:inherit}.home.warn{border-color:#C92A2A;color:#C92A2A;background:#FFF5F5}
+.home:hover,.home:focus-visible{border-color:var(--ink)}
+.pnav{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;border-top:1.5px dashed var(--line);margin-top:6px;padding-top:14px}
+.pnav .btn{flex:0 1 auto}
+.pnav .sp{flex:1}
+</style>
+<script>
+(function(){const R=document.getElementById('resetAll');let armT=null;
+  window.resetApp=function(){if(!R)return;if(!R.classList.contains('warn')){R.classList.add('warn');R.textContent='Tekan lagi untuk padam semua';clearTimeout(armT);armT=setTimeout(()=>{R.classList.remove('warn');R.textContent='🔄 Mula semula';},4000);R.scrollIntoView({block:'nearest'});return;}
+    try{(R.dataset.key||"").split(",").forEach(k=>{k=k.trim();if(k)localStorage.removeItem(k);});if(window.AIAdaptif&&typeof window.AIAdaptif.setSemula==="function")window.AIAdaptif.setSemula();}catch(e){}location.reload();};
+  if(R)R.addEventListener('click',window.resetApp);})();
+(function(){const N=["Alami","Renung","Faham","Cuba"];
+  const ph=n=>document.querySelector('.phb[data-p="'+n+'"]');
+  document.querySelectorAll('.panel[data-p]').forEach(p=>{const i=+p.dataset.p;const d=document.createElement('div');d.className='pnav';
+    d.innerHTML=(i>0?'<button class="btn ghost" data-nav="'+(i-1)+'">← '+(i)+' '+N[i-1]+'</button>':'<a class="btn ghost" href="contoh.html">🏠 Menu contoh</a>')+'<span class="sp"></span>'+
+      (i<3?'<button class="btn" data-nav="'+(i+1)+'">'+(i+2)+' '+N[i+1]+' →</button>':'<a class="btn" href="contoh.html">Selesai: kembali ke menu 🏠</a>');
+    p.appendChild(d);});
+  document.querySelectorAll('[data-nav]').forEach(b=>{const pan=b.closest('.panel'),n=+b.dataset.nav,old=pan&&n>+pan.dataset.p?pan.querySelector('[data-go="'+n+'"]'):null;
+    if(old&&old.parentElement&&old.parentElement.classList.contains('row')&&old.parentElement.children.length===1)old.parentElement.hidden=true;
+    b.addEventListener('click',()=>{if(old)old.click();else{const t=ph(n);if(t)t.click();}});});
+})();
+</script>
+
+<footer class="credit" role="contentinfo">
+  <div class="logos"><img src="logo-ukm.png" alt="Universiti Kebangsaan Malaysia" onerror="this.remove()"><img src="logo-ftsm.png" alt="Fakulti Teknologi dan Sains Maklumat" onerror="this.remove()"></div>
+  <p><b>Didik<span class="bAR">AR</span>ealiti <span class="bAI">AI</span></b>: Simulator AR dan AI menerusi kitaran pembelajaran berasaskan pengalaman</p>
+  <p>© 2026 <a href="https://ftsm.ukm.my" target="_blank" rel="noopener">Fakulti Teknologi dan Sains Maklumat (FTSM)</a>, <a href="https://www.ukm.my" target="_blank" rel="noopener">Universiti Kebangsaan Malaysia</a></p>
+  <p class="lic">Berdasarkan template DidikARealiti AI © 2026 FTSM, Universiti Kebangsaan Malaysia (CC BY-NC-SA 4.0) · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ms" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></p>
+  <p class="lic">Diadaptasi oleh [nama guru, sekolah]</p>
+</footer>
+</body></html>
